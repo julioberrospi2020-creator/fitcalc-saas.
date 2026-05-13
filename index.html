@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitCalc SaaS - Optimización Biométrica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="auth-hidden">
+    <div class="container">
+        <header>
+            <h1 id="logo">FitCalc<span>SaaS</span></h1>
+            <p>Análisis Biométrico de Precisión</p>
+            <button id="auth-btn" class="btn-auth">Entrar / Registrarse</button>
+        </header>
+
+        <!-- Modal de Autenticación -->
+        <div id="auth-modal" class="modal hidden">
+            <div class="modal-content glass-panel">
+                <span class="close-modal">&times;</span>
+                <h2 id="auth-title">Bienvenido</h2>
+                <div class="auth-form">
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" id="auth-email" placeholder="correo@ejemplo.com">
+                    </div>
+                    <div class="input-group">
+                        <label>Contraseña</label>
+                        <input type="password" id="auth-password" placeholder="********">
+                    </div>
+                    <button id="btn-login" class="btn-main">Iniciar Sesión</button>
+                    <button id="btn-signup" class="btn-secondary">Crear Cuenta Nueva</button>
+                    <p id="auth-msg" class="auth-message"></p>
+                </div>
+            </div>
+        </div>
+
+        <main class="glass-panel">
+            <div class="input-section">
+                <h2 id="user-welcome">Datos Biométricos</h2>
+                <div class="grid-inputs">
+                    <div class="input-group">
+                        <label>Género</label>
+                        <select id="gender">
+                            <option value="male">Hombre</option>
+                            <option value="female">Mujer</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Edad</label>
+                        <input type="number" id="age" placeholder="Ej: 25">
+                    </div>
+                    <div class="input-group">
+                        <label>Peso (kg)</label>
+                        <input type="number" id="weight" placeholder="Ej: 75">
+                    </div>
+                    <div class="input-group">
+                        <label>Altura (cm)</label>
+                        <input type="number" id="height" placeholder="Ej: 175">
+                    </div>
+                </div>
+
+                <div class="input-group full-width">
+                    <label>Nivel de Actividad</label>
+                    <select id="activity">
+                        <option value="1.2">Sedentario (Casi sin ejercicio)</option>
+                        <option value="1.375">Ligero (1-3 días/semana)</option>
+                        <option value="1.55">Moderado (3-5 días/semana)</option>
+                        <option value="1.725">Activo (6-7 días/semana)</option>
+                        <option value="1.9">Muy Activo (Atleta/Trabajo físico)</option>
+                    </select>
+                </div>
+
+                <div class="input-group full-width">
+                    <label>Objetivo Principal</label>
+                    <select id="goal">
+                        <option value="lose">Perder Grasa (Déficit)</option>
+                        <option value="maintain">Mantener Peso</option>
+                        <option value="gain">Ganar Músculo (Superávit)</option>
+                    </select>
+                </div>
+
+                <button id="calculate-btn" class="btn-main">Calcular Mi Plan</button>
+            </div>
+
+            <div id="results-section" class="results-section hidden">
+                <h2 id="res-title">Tu Plan Nutricional</h2>
+                <div class="calories-display">
+                    <div class="cal-box">
+                        <span class="label">Calorías Diarias</span>
+                        <span id="res-calories" class="value">0</span>
+                        <span class="unit">kcal</span>
+                    </div>
+                </div>
+
+                <div class="macros-grid">
+                    <div class="macro-box protein">
+                        <span class="macro-name">Proteínas</span>
+                        <span id="res-protein" class="macro-value">0g</span>
+                        <span class="macro-cal">0 kcal</span>
+                    </div>
+                    <div class="macro-box carbs">
+                        <span class="macro-name">Carbohidratos</span>
+                        <span id="res-carbs" class="macro-value">0g</span>
+                        <span class="macro-cal">0 kcal</span>
+                    </div>
+                    <div class="macro-box fats">
+                        <span class="macro-name">Grasas</span>
+                        <span id="res-fats" class="macro-value">0g</span>
+                        <span class="macro-cal">0 kcal</span>
+                    </div>
+                </div>
+
+                <div class="recommendation-box">
+                    <h3 id="rec-title">Sugerencia de Entrenamiento Detallada</h3>
+                    <div id="workout-plan-container" class="workout-plan-grid">
+                        <p id="res-workout">Ingresa tus datos para generar tu plan de entrenamiento personalizado.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
