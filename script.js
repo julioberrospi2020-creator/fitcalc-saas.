@@ -47,6 +47,7 @@ premiumBtn.onclick = async () => {
         }
     } catch (err) {
         console.error("Error inesperado:", err);
+        alert("Aviso de Stripe: " + err.message);
     }
 };
 
