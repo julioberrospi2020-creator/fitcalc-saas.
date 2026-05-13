@@ -3,8 +3,6 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 
 const supa = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-// Inicializar Stripe
-const stripe = Stripe('pk_test_51TWTq6QsXNJG0uaOGv8ek17ANR7ocEYQ1LfCF43ReRKOzLWgDjT3mh9oAOcppghIem9E0NWqMlseQ0Ok17jumtc5000mm0Ydx8');
 
 // Elementos DOM
 const authBtn = document.getElementById('auth-btn');
@@ -29,26 +27,9 @@ premiumBtn.onclick = async () => {
         return;
     }
 
-    try {
-        const { error } = await stripe.redirectToCheckout({
-            lineItems: [{
-                price: 'price_1TWTsOQsXNJG0uaO4k8xet22', 
-                quantity: 1,
-            }],
-            mode: 'subscription',
-            successUrl: window.location.href,
-            cancelUrl: window.location.href,
-            customerEmail: currentUser.email
-        });
-
-        if (error) {
-            console.error("Error de Stripe:", error);
-            alert("Error al conectar con el pago: " + error.message);
-        }
-    } catch (err) {
-        console.error("Error inesperado:", err);
-        alert("Aviso de Stripe: " + err.message);
-    }
+    // Redirigir al Payment Link de Stripe
+    // Pasamos el correo del usuario pre-rellenado en la URL
+    window.location.href = `https://buy.stripe.com/test_14A5kF1Bn3198Dg6SgefC00?prefilled_email=${encodeURIComponent(currentUser.email)}`;
 };
 
 // --- LÓGICA DE AUTENTICACIÓN ---
