@@ -3,6 +3,9 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 
 const supa = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+// Inicializar Stripe
+const stripe = Stripe('pk_test_51TWTq6QsXNJG0uaOGv8ek17ANR7ocEYQ1LfCF43ReRKOzLWgDjT3mh9oAOcppghIem9E0NWqMlseQ0Ok17jumtc5000mm0Ydx8');
+
 // Elementos DOM
 const authBtn = document.getElementById('auth-btn');
 const authModal = document.getElementById('auth-modal');
@@ -13,8 +16,39 @@ const authEmail = document.getElementById('auth-email');
 const authPassword = document.getElementById('auth-password');
 const authMsg = document.getElementById('auth-msg');
 const userWelcome = document.getElementById('user-welcome');
+const premiumBtn = document.getElementById('premium-btn');
 
 let currentUser = null;
+
+// --- LÓGICA DE PAGOS (STRIPE) ---
+
+premiumBtn.onclick = async () => {
+    if (!currentUser) {
+        showAuthMsg("Por favor, inicia sesión para acceder a FitCalc Pro", "error");
+        authModal.classList.remove('hidden');
+        return;
+    }
+
+    try {
+        const { error } = await stripe.redirectToCheckout({
+            lineItems: [{
+                price: 'price_1TWTsOQsXNJG0uaO4k8xet22', 
+                quantity: 1,
+            }],
+            mode: 'subscription',
+            successUrl: window.location.href,
+            cancelUrl: window.location.href,
+            customerEmail: currentUser.email
+        });
+
+        if (error) {
+            console.error("Error de Stripe:", error);
+            alert("Error al conectar con el pago: " + error.message);
+        }
+    } catch (err) {
+        console.error("Error inesperado:", err);
+    }
+};
 
 // --- LÓGICA DE AUTENTICACIÓN ---
 
@@ -173,6 +207,18 @@ function displayResults(cals, pG, pC, cG, cC, fG, fC, workoutPlan) {
         card.innerHTML = `<h4>${day.day}: ${day.title}</h4><p>${day.details}</p>`;
         workoutContainer.appendChild(card);
     });
+
+    // LÓGICA DE BLOQUEO PRO
+    const isPro = currentUser && currentUser.user_metadata && currentUser.user_metadata.is_pro === true;
+    const overlay = document.getElementById('premium-overlay');
+    
+    if (!isPro) {
+        workoutContainer.classList.add('content-blurred');
+        overlay.classList.remove('hidden');
+    } else {
+        workoutContainer.classList.remove('content-blurred');
+        overlay.classList.add('hidden');
+    }
 
     resSection.scrollIntoView({ behavior: 'smooth' });
 }

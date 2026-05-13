@@ -57,10 +57,15 @@ header p {
     font-weight: 300;
 }
 
-.btn-auth {
+.header-buttons {
     position: absolute;
     right: 0;
     top: 0;
+    display: flex;
+    gap: 10px;
+}
+
+.btn-auth {
     padding: 8px 16px;
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid var(--glass-border);
@@ -69,6 +74,24 @@ header p {
     cursor: pointer;
     font-family: 'Outfit', sans-serif;
     transition: all 0.3s ease;
+}
+
+.btn-premium {
+    padding: 8px 16px;
+    background: linear-gradient(45deg, #FFD700, #FFA500);
+    border: none;
+    border-radius: 10px;
+    color: #000;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+}
+
+.btn-premium:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
 }
 
 .btn-auth:hover {
@@ -354,6 +377,64 @@ input:focus, select:focus {
     margin: 0;
     font-size: 0.9rem;
     color: var(--text-dim);
+}
+
+.workout-wrapper {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.content-blurred {
+    filter: blur(5px) grayscale(40%);
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.5;
+}
+
+.premium-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 10;
+    backdrop-filter: blur(2px);
+}
+
+.overlay-content {
+    text-align: center;
+    background: rgba(20, 20, 30, 0.95);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid var(--accent-color);
+    box-shadow: 0 10px 30px rgba(0, 210, 255, 0.2);
+    max-width: 90%;
+}
+
+.overlay-content h4 {
+    color: #FFD700;
+    margin: 10px 0;
+    font-size: 1.5rem;
+}
+
+.btn-glow {
+    background: linear-gradient(45deg, #FFD700, #FFA500);
+    color: #000;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    margin-top: 15px;
+    border: none;
+    font-weight: bold;
+    padding: 12px 24px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-glow:hover {
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+    transform: translateY(-2px);
 }
 
 @media (max-width: 600px) {

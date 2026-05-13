@@ -10,13 +10,18 @@
     <link rel="stylesheet" href="style.css">
     <!-- Supabase CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Stripe CDN -->
+    <script src="https://js.stripe.com/v3/"></script>
 </head>
 <body class="auth-hidden">
     <div class="container">
         <header>
             <h1 id="logo">FitCalc<span>SaaS</span></h1>
             <p>Análisis Biométrico de Precisión</p>
-            <button id="auth-btn" class="btn-auth">Entrar / Registrarse</button>
+            <div class="header-buttons">
+                <button id="premium-btn" class="btn-premium">⭐ Hazte Pro</button>
+                <button id="auth-btn" class="btn-auth">Entrar / Registrarse</button>
+            </div>
         </header>
 
         <!-- Modal de Autenticación -->
@@ -118,8 +123,18 @@
 
                 <div class="recommendation-box">
                     <h3 id="rec-title">Sugerencia de Entrenamiento Detallada</h3>
-                    <div id="workout-plan-container" class="workout-plan-grid">
-                        <p id="res-workout">Ingresa tus datos para generar tu plan de entrenamiento personalizado.</p>
+                    <div id="workout-plan-wrapper" class="workout-wrapper">
+                        <div id="workout-plan-container" class="workout-plan-grid">
+                            <p id="res-workout">Ingresa tus datos para generar tu plan de entrenamiento personalizado.</p>
+                        </div>
+                        <div id="premium-overlay" class="premium-overlay hidden">
+                            <div class="overlay-content">
+                                <span style="font-size: 3rem;">🔒</span>
+                                <h4>Contenido Exclusivo PRO</h4>
+                                <p>Desbloquea rutinas personalizadas de 7 días y mucho más.</p>
+                                <button onclick="document.getElementById('premium-btn').click()" class="btn-main btn-glow">Actualizar a PRO 🚀</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
